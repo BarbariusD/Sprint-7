@@ -21,3 +21,4 @@ Sprint 7
 7. data.py — тестовые данные и URL
 8. requirements.txt — зависимости проекта
 9. allure-report/ — HTML-отчёт Allure
+
