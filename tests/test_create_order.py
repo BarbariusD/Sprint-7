@@ -1,9 +1,7 @@
 import pytest
-import requests
-import json
 import allure
 import data
-
+from conftest import create_order_post
 
 class TestCreateOrder:
 
@@ -13,8 +11,7 @@ class TestCreateOrder:
     def test_create_order_with_different_colors(self, color):
         order_data = data.order_data.copy()
         order_data['color'] = color
-        order_data_json = json.dumps(order_data)
-        response = requests.post(data.url + data.create_order, headers={'Content-Type': 'application/json'}, data=order_data_json)
+        response = create_order_post(order_data)
         assert response.status_code == 201
         assert 'track' in response.json()
 
@@ -24,7 +21,6 @@ class TestCreateOrder:
     def test_create_order_without_color_field_success(self):
         order_data = data.order_data.copy()
         order_data.pop('color')
-        order_data_json = json.dumps(order_data)
-        response = requests.post(data.url + data.create_order, headers={'Content-Type': 'application/json'}, data=order_data_json)
+        response = create_order_post(order_data)
         assert response.status_code == 201
         assert 'track' in response.json()
